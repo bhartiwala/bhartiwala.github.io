@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BhartiWala: Sarkari Naukri, Photo Resize, Sign Resize, PDF</title>
+<meta name="description" content="Sarkari Naukri, Sarkari Result, Admit Card, Police Bharti, Railway Bharti, SSC, 10th Pass Job, 12th Pass Job, Photo Resize 20KB, Sign Resize, PDF Compress - BhartiWala">
+<style>
+body{font-family:sans-serif;margin:0;background:#f4f6fb;color:#16233f}
+header{background:#123a7d;color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:30px}header span{color:#ff8a00}
+header p{margin:6px 0 0}
+.box{background:#fff;margin:14px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0002}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff3e6;border:1px solid #ffd2a3;padding:16px;border-radius:12px;text-align:center;font-weight:bold}
+button,.btn{background:#ff8a00;color:#fff;border:0;padding:13px 18px;border-radius:10px;font-size:16px;font-weight:bold;display:inline-block;text-decoration:none}
+select,input{width:100%;padding:12px;margin:8px 0;font-size:16px;box-sizing:border-box}
+#out img{max-width:200px;border:1px solid #ccc;margin:10px 0}
+small{color:#555}
+</style>
+</head>
+<body>
+<header><h1>Bharti<span>Wala</span></h1>
+<p>Sarkari Naukri • Result • Admit Card • Photo Resize</p></header>
+
+<div class="box"><h2>Photo / Sign Resize</h2>
+<p>Form के हिसाब से photo ठीक KB में बनाओ, मुफ्त। Photo तुम्हारे phone में ही बनती है, कहीं upload नहीं होती।</p>
+<select id="type">
+<option value="200,230,20,50">Photo 20-50 KB (SSC, Railway, Bank)</option>
+<option value="140,60,10,20">Sign 10-20 KB</option>
+<option value="276,354,10,200">Photo 10-200 KB (NEET, JEE)</option>
+<option value="200,230,10,20">Photo 10-20 KB (Agniveer)</option>
+</select>
+<input type="file" id="file" accept="image/*">
+<button onclick="make()">Photo बनाओ</button>
+<div id="out"></div></div>
+
+<div class="box"><h2>भर्ती</h2><div class="grid">
+<div class="tile">आज की भर्ती</div><div class="tile">आखिरी तारीख नज़दीक</div>
+<div class="tile">10th पास</div><div class="tile">12th पास</div>
+<div class="tile">SSC / Railway</div><div class="tile">Police / Patwari</div>
+<div class="tile">Admit Card</div><div class="tile">Result</div>
+</div><p><small>भर्ती की list जल्द आ रही है। जानकारी official site से ली जाएगी, form वहीं से भरना होगा।</small></p></div>
+
+<div class="box"><small>BhartiWala कोई सरकारी website नहीं है। Form भरने से पहले official notification ज़रूर देखें।</small></div>
+
+<script>
+function make(){
+ const f=document.getElementById('file').files[0];
+ if(!f){alert('पहले photo चुनो');return}
+ const [w,h,min,max]=document.getElementById('type').value.split(',').map(Number);
+ const img=new Image();
+ img.onload=()=>{
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);
+  const s=Math.max(w/img.width,h/img.height);
+  x.drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s);
+  let lo=.05,hi=.95,url='';
+  for(let i=0;i<18;i++){const q=(lo+hi)/2;url=c.toDataURL('image/jpeg',q);
+   const kb=url.length*3/4/1024; if(kb>max)hi=q;else lo=q;}
+  const kb=Math.round(url.length*3/4/1024);
+  document.getElementById('out').innerHTML=
+   '<img src="'+url+'"><p>Size: <b>'+kb+' KB</b> ('+min+'-'+max+' KB चाहिए)</p>'+
+   '<a class="btn" href="'+url+'" download="bhartiwala-photo.jpg">Download करो</a>';
+ };
+ img.src=URL.createObjectURL(f);
+}
+</script>
+</body></html>
