@@ -1,41 +1,71 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Answer Key - BhartiWala</title>
+<title>All Exam Answer Key - BhartiWala</title>
 <style>
-body{font-family:sans-serif;margin:0;background:#f4f6fb;color:#222}
+body{font-family:sans-serif;margin:0;background:#f4f6fb}
 header{background:#123a7a;color:#fff;padding:18px;text-align:center}
 .box{background:#fff;margin:14px;padding:16px;border-radius:12px}
-a.btn{display:block;background:#ff7a00;color:#fff;text-decoration:none;
-padding:13px;margin:8px 0;border-radius:8px;font-weight:bold;text-align:center}
+a.btn{display:block;background:#ff7a00;color:#fff;text-decoration:none;padding:13px;margin:8px 0;border-radius:8px;font-weight:bold;text-align:center}
 input,textarea{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;font-size:16px}
 button{width:100%;padding:14px;background:#123a7a;color:#fff;border:0;border-radius:8px;font-size:17px}
-small{color:#666}
+h3{color:#123a7a}
 </style></head><body>
-<header><h2>📝 सभी Exam Answer Key</h2><p>BhartiWala</p></header>
-
-<div class="box"><h3>Exam चुनो</h3>
-<input id="s" placeholder="Exam खोजो... जैसे SSC" oninput="find()">
-<div id="list">
-<a class="btn" href="#">SSC Answer Key</a>
-<a class="btn" href="#">Railway Answer Key</a>
-<a class="btn" href="#">Rajasthan Police Answer Key</a>
-<a class="btn" href="#">Patwari Answer Key</a>
-<a class="btn" href="#">Bank Answer Key</a>
-<a class="btn" href="#">UPSC Answer Key</a>
-<a class="btn" href="#">Army / Agniveer Answer Key</a>
-<a class="btn" href="#">REET / CTET Answer Key</a>
-<a class="btn" href="#">LDC Answer Key</a>
-<a class="btn" href="#">Vanrakshak Answer Key</a>
-<a class="btn" href="#">RPSC Answer Key</a>
-<a class="btn" href="#">RSMSSB Answer Key</a>
-</div><small>जिस exam की key आएगी, उसका link यहाँ जोड़ा जाएगा।</small></div>
-
+<header><h2>📝 All Exam Answer Key</h2><p>Centre • State • Bank • Defence • PSU</p></header>
+<div class="box"><input id="s" placeholder="Exam खोजो... SSC, KVS, DRDO, NHAI, UP" oninput="find()">
+<div id="list"></div></div>
 <div class="box"><h3>✅ Marks Check करो</h3>
-<p>सही जवाब बिना space के लिखो, जैसे: ABCDABCD</p>
-<textarea id="key" placeholder="Answer Key के जवाब"></textarea>
-<textarea id="my" placeholder="तुम्हारे जवाब"></textarea>
-<input id="plus" type="number" value="1" placeholder="एक सही पर marks">
-<input id="minus" type="number" value="0.25" placeholder="एक गलत पर negative">
-<button onclick="check()">Result देखो</button>
-<h3 id="
+<textarea id="key" placeholder="Answer Key के जवाब: ABCDABCD"></textarea>
+<textarea id="my" placeholder="तुम्हारे जवाब: ABCDABCA"></textarea>
+<input id="plus" type="number" value="1">
+<input id="minus" type="number" value="0.25">
+<button onclick="check()">Result देखो</button><h3 id="res"></h3></div>
+<div class="box"><a class="btn" href="index.html">🏠 Photo Resize</a></div>
+<script>
+let data=[
+["SSC","https://ssc.gov.in"],["UPSC","https://upsc.gov.in"],
+["Railway RRB","https://www.rrbcdg.gov.in"],["NTA","https://nta.ac.in"],
+["DSSSB Delhi","https://dsssb.delhi.gov.in"],["KVS","https://kvsangathan.nic.in"],
+["NVS Navodaya","https://navodaya.gov.in"],["CTET","https://ctet.nic.in"],
+["DRDO","https://drdo.gov.in"],["ISRO","https://www.isro.gov.in"],
+["BARC","https://www.barc.gov.in"],["NHAI","https://nhai.gov.in"],
+["NHPC","https://www.nhpcindia.com"],["DMRC Metro","https://www.delhimetrorail.com"],
+["AAI Airport","https://www.aai.aero"],["FCI","https://fci.gov.in"],
+["Army Agniveer","https://joinindianarmy.nic.in"],["Navy","https://www.joinindiannavy.gov.in"],
+["Air Force Agniveer","https://agnipathvayu.cdac.in"],["Coast Guard","https://joinindiancoastguard.cdac.in"],
+["IBPS Bank","https://www.ibps.in"],["SBI","https://sbi.co.in"],
+["RBI","https://www.rbi.org.in"],["NABARD","https://www.nabard.org"],
+["LIC","https://licindia.in"],["ESIC","https://www.esic.gov.in"],
+["EPFO","https://www.epfindia.gov.in"],["AIIMS","https://www.aiimsexams.ac.in"],
+["HAL","https://hal-india.co.in"],["BEL","https://bel-india.in"],
+["BHEL","https://www.bhel.com"],["NTPC","https://www.ntpc.co.in"],
+["ONGC","https://ongcindia.com"],["IOCL","https://iocl.com"],
+["SAIL","https://sail.co.in"],["Coal India","https://www.coalindia.in"],
+["Supreme Court","https://www.sci.gov.in"],
+["Rajasthan RPSC","https://rpsc.rajasthan.gov.in"],["Rajasthan RSMSSB Patwari Police","https://rsmssb.rajasthan.gov.in"],
+["REET Rajasthan","https://rajeduboard.rajasthan.gov.in"],
+["UPSSSC UP","https://upsssc.gov.in"],["UPPSC UP","https://uppsc.up.nic.in"],
+["UP Police","https://uppbpb.gov.in"],["Bihar BSSC","https://bssc.bihar.gov.in"],
+["Bihar BPSC","https://bpsc.bihar.gov.in"],["Bihar Police CSBC","https://csbc.bihar.gov.in"],
+["MPPSC MP","https://mppsc.mp.gov.in"],["MP ESB Vyapam","https://esb.mp.gov.in"],
+["Haryana HSSC","https://hssc.gov.in"],["Haryana HPSC","https://hpsc.gov.in"],
+["Uttarakhand UKPSC","https://psc.uk.gov.in"],["Jharkhand JSSC","https://jssc.nic.in"],
+["Jharkhand JPSC","https://www.jpsc.gov.in"],["Chhattisgarh CGPSC","https://psc.cg.gov.in"],
+["Maharashtra MPSC","https://mpsc.gov.in"],["Gujarat GPSC","https://gpsc.gujarat.gov.in"],
+["Gujarat OJAS","https://ojas.gujarat.gov.in"],["Punjab PSSSB","https://sssb.punjab.gov.in"],
+["Punjab PPSC","https://ppsc.gov.in"],["Himachal HPPSC","https://hppsc.hp.gov.in"],
+["Jammu Kashmir JKSSB","https://jkssb.nic.in"],["West Bengal WBPSC","https://wbpsc.gov.in"],
+["Odisha OPSC","https://www.opsc.gov.in"],["Odisha OSSSC","https://www.osssc.gov.in"],
+["Assam APSC","https://apsc.nic.in"],["Karnataka KPSC","https://kpsc.kar.nic.in"],
+["Kerala PSC","https://www.keralapsc.gov.in"],["Tamil Nadu TNPSC","https://www.tnpsc.gov.in"],
+["Andhra Pradesh APPSC","https://psc.ap.gov.in"],["Telangana TSPSC","https://www.tspsc.gov.in"],
+["Goa GPSC","https://gpsc.goa.gov.in"],["Tripura TPSC","https://tpsc.tripura.gov.in"]
+];
+list.innerHTML=data.map(x=>`<a class="btn" href="${x[1]}" target="_blank">${x[0]} Answer Key</a>`).join('');
+function find(){let v=s.value.toLowerCase();
+document.querySelectorAll('#list a').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(v)?'block':'none')}
+function check(){let k=key.value.toUpperCase().replace(/[^ABCD]/g,'');
+let m=my.value.toUpperCase().replace(/[^ABCD]/g,'');let r=0,w=0;
+for(let i=0;i<Math.min(k.length,m.length);i++)k[i]==m[i]?r++:w++;
+res.innerHTML='सही: '+r+'<br>गलत: '+w+'<br>कुल Marks: '+(r*plus.value-w*minus.value)}
+</script></body></html>
