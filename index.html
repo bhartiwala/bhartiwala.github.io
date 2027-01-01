@@ -143,14 +143,21 @@ td{font-size:13px}
 <a style="background:#000" href="#">𝕏 Twitter / X</a>
 <br><small>Form, Admit Card, Result ki khabar sabse pehle yahin milegi</small>
 </div>
-  <div class="sec"><h2 style="background:#c62828">🔴 Auto Update - Taaza Khabar</h2>
-<div class="in" id="autonews">Khabar load ho rahi hai...</div></div>
+  <div class="sec"><h2 style="background:#1b5e20">✅ Latest Jobs - Auto</h2><div class="in" id="jobs">Load ho raha hai...</div></div>
+<div class="sec"><h2 style="background:#e65100">🎫 Admit Card - Auto</h2><div class="in" id="admit">Load ho raha hai...</div></div>
+<div class="sec"><h2 style="background:#4a148c">🏆 Result - Auto</h2><div class="in" id="result">Load ho raha hai...</div></div>
+<div class="sec"><h2 style="background:#006064">📝 Answer Key - Auto</h2><div class="in" id="answer">Load ho raha hai...</div></div>
 <script>
-fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://news.google.com/rss/search?q=sarkari+naukri+online+form+admit+card+result&hl=hi&gl=IN&ceid=IN:hi"))
+function loadNews(id,q){
+fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://news.google.com/rss/search?q="+q+"&hl=hi&gl=IN&ceid=IN:hi"))
 .then(r=>r.json()).then(d=>{
-let h="";
-d.items.slice(0,10).forEach(i=>{h+='<p>👉 <a href="'+i.link+'" target="_blank">'+i.title+'</a></p>'});
-document.getElementById("autonews").innerHTML=h;
-}).catch(e=>{document.getElementById("autonews").innerHTML="Khabar nahi aayi, dobara kholo";});
+let h="";d.items.slice(0,8).forEach(i=>{h+='<p>👉 <a href="'+i.link+'" target="_blank">'+i.title+'</a></p>'});
+document.getElementById(id).innerHTML=h;
+}).catch(e=>{document.getElementById(id).innerHTML="Dobara kholo, aa jayega";});
+}
+loadNews("jobs","sarkari+naukri+online+form+vacancy");
+loadNews("admit","admit+card+download+sarkari");
+loadNews("result","sarkari+result+ghoshit");
+loadNews("answer","answer+key+jaari+sarkari+exam");
 </script>
 </body></html>
