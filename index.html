@@ -1,52 +1,87 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BhartiWala - Sarkari Naukri, Photo Resize</title>
-<style>body{font-family:sans-serif;margin:0;background:#f4f6fb}header{background:#123a7a;color:#fff;text-align:center;padding:18px}.box{background:#fff;margin:14px;padding:16px;border-radius:12px}label{font-weight:bold;display:block;margin-top:12px}input,select{width:100%;padding:12px;margin-top:5px;box-sizing:border-box;font-size:16px}.row,.preset{display:flex;gap:10px}.row div{flex:1}button{width:100%;padding:14px;margin-top:14px;background:#ff7a00;color:#fff;border:0;border-radius:8px;font-size:17px;font-weight:bold}.preset button{background:#123a7a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#eef3ff;border:1px solid #c9d8ff;padding:16px 8px;text-align:center;border-radius:10px;font-weight:bold;color:#123a7a;text-decoration:none}img{max-width:100%;margin-top:12px}footer{text-align:center;padding:18px}</style></head><body>
-<header><h1>🇮🇳 BhartiWala</h1><p>Sarkari Naukri • Admit Card • Result • Answer Key</p></header>
-<div class="box"><h2>📷 Photo Resize (Form के लिए)</h2>
-<label>Photo चुनो</label><input type="file" id="f" accept="image/*">
-<label>Size कितने KB में चाहिए?</label><input type="number" id="kb" value="50">
-<div class="row"><div><label>Width (px)</label><input type="number" id="w" value="300"></div><div><label>Height (px)</label><input type="number" id="h" value="400"></div></div>
-<label>Format</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
-<div class="preset"><button onclick="setP(300,400,50)">Photo</button><button onclick="setP(400,150,20)">Signature</button></div>
-<button onclick="make()">Photo बनाओ</button><img id="out">
-<a id="dl" download="bhartiwala-photo.jpg"><button id="db" style="display:none">⬇️ Download करो</button></a></div>
-<div class="box"><h2>📢 भर्ती</h2><div class="grid">
-<div class="tile">🔥 आज की भर्ती</div><div class="tile">⏰ आखिरी तारीख</div>
-<div class="tile">🎓 10th पास</div><div class="tile">🎓 12th पास</div>
-<div class="tile">🚂 SSC / Railway</div><div class="tile">👮 Police / Patwari</div>
-<div class="tile">🪪 Admit Card</div><div class="tile">🏆 Result</div>
-<a class="tile" href="answerkey.html">📝 Answer Key</a><div class="tile">📚 Syllabus</div>
-</div></div><footer>BhartiWala © 2026</footer>
-<script>function setP(a,b,c){w.value=a;h.value=b;kb.value=c}function make(){let file=f.files[0];if(!file){alert('पहले photo चुनो');return}let img=new Image();img.onload=function(){let c=document.createElement('canvas');c.width=w.value;c.height=h.value;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);let q=.92,url=c.toDataURL(fmt.value,q);while(url.length/1024*0.75>kb.value&&q>.1){q-=.05;url=c.toDataURL(fmt.value,q)}out.src=url;dl.href=url;db.style.display='block'};img.src=URL.createObjectURL(file)}</script>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px">
-<div style="border:2px solid #b30000">
-<h3 style="background:#b30000;color:#fff;margin:0;padding:8px;text-align:center">New Updates</h3>
-<ul style="padding-left:20px;line-height:1.8">
-<li><a href="https://www.rrbcdg.gov.in" target="_blank">Railway Group D Form</a></li>
-<li><a href="https://ssc.gov.in" target="_blank">SSC GD Form</a></li>
-<li><a href="https://uppbpb.gov.in" target="_blank">UP Police Form</a></li>
-</ul></div>
-<div style="border:2px solid #b30000">
-<h3 style="background:#b30000;color:#fff;margin:0;padding:8px;text-align:center">Admit Card</h3>
-<ul style="padding-left:20px;line-height:1.8">
-<li><a href="https://ssc.gov.in" target="_blank">SSC Admit Card</a></li>
-<li><a href="https://www.rrbcdg.gov.in" target="_blank">Railway Admit Card</a></li>
-<li><a href="https://uppbpb.gov.in" target="_blank">UP Police Admit Card</a></li>
-</ul></div>
-<div style="border:2px solid #b30000">
-<h3 style="background:#b30000;color:#fff;margin:0;padding:8px;text-align:center">Exam Result</h3>
-<ul style="padding-left:20px;line-height:1.8">
-<li><a href="https://ssc.gov.in" target="_blank">SSC Result</a></li>
-<li><a href="https://www.rrbcdg.gov.in" target="_blank">Railway Result</a></li>
-<li><a href="https://uppbpb.gov.in" target="_blank">UP Police Result</a></li>
-</ul></div>
-<div style="border:2px solid #b30000">
-<h3 style="background:#b30000;color:#fff;margin:0;padding:8px;text-align:center">Answer Key</h3>
-<ul style="padding-left:20px;line-height:1.8">
-<li><a href="answerkey.html">SSC Answer Key</a></li>
-<li><a href="answerkey.html">Railway Answer Key</a></li>
-<li><a href="answerkey.html">Police Answer Key</a></li>
-</ul></div>
-  </div>
-</body></html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BhartiWala - Sarkari Naukri, Online Form, Admit Card Download, Result Check 2027</title>
+<meta name="description" content="Sarkari Naukri, Govt Job Vacancy, Online Form Last Date, Admit Card Download, Result Check, Answer Key, Board Result, Scholarship, ITI Admission, Free Notes PDF - BhartiWala">
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f2f4f8}
+header{background:#0b3d91;color:#fff;text-align:center;padding:14px}
+header h1{margin:0;font-size:28px}
+.search{padding:12px;background:#fff}
+.search input{width:100%;padding:13px;font-size:16px;border:2px solid #0b3d91;border-radius:10px;box-sizing:border-box}
+.chips{padding:8px;text-align:center}
+.chips a{display:inline-block;background:#fff;border:1px solid #0b3d91;color:#0b3d91;padding:7px 12px;margin:3px;border-radius:20px;text-decoration:none;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.big{color:#fff;text-align:center;padding:18px 5px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:17px}
+.box{background:#fff;margin:12px;border-radius:12px;padding:12px}
+.box h2{margin:0 0 10px;font-size:19px;color:#0b3d91}
+.box a{display:block;padding:9px 4px;color:#111;text-decoration:none;border-bottom:1px solid #eee}
+.new{color:#fff;background:red;font-size:11px;padding:2px 6px;border-radius:5px}
+.more{display:block;text-align:center;background:#0b3d91;color:#fff !important;border-radius:8px;margin-top:10px;font-weight:bold}
+.wa{display:block;background:#25d366;color:#fff;text-align:center;padding:15px;margin:12px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:17px}
+.menu{position:sticky;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #ccc}
+.menu a{color:#0b3d91;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>BhartiWala</h1><div>Sarkari Naukri | Online Form | Admit Card | Result</div></header>
+<div class="search"><input placeholder="Kuch bhi search karo, seedha Official Site"></div>
+<div class="chips">
+<a href="#">10th Pass Job</a><a href="#">12th Pass Job</a><a href="#">ITI Job</a><a href="#">Graduate Job</a><a href="#">Rajasthan</a><a href="#">UP</a><a href="#">Bihar</a>
+</div>
+<div class="grid">
+<a class="big" style="background:#d32f2f" href="#">Top Online Form</a>
+<a class="big" style="background:#1565c0" href="#">Admit Card</a>
+<a class="big" style="background:#2e7d32" href="#">Exam Result</a>
+<a class="big" style="background:#6a1b9a" href="#">Answer Key</a>
+</div>
+
+<div class="box"><h2>Top Online Form - Last Date</h2>
+<a href="#">SSC GD Online Form <span class="new">NEW</span></a>
+<a href="#">Railway NTPC Online Form</a>
+<a href="#">Rajasthan Police Constable Form</a>
+<a href="#">Patwari Online Form</a>
+<a href="#">Army Agniveer Online Form</a>
+<a class="more" href="#">Sab Dekho</a></div>
+
+<div class="box"><h2>Private Company Jobs</h2>
+<a href="#">L&amp;T Recruitment</a><a href="#">Tata Job Vacancy</a>
+<a href="#">PCL Job</a><a href="#">NPCL Job</a><a href="#">HP Job</a>
+<a class="more" href="#">Sab Dekho</a></div>
+
+<div class="box"><h2>Apprenticeship - ITI Ke Baad</h2>
+<a href="#">Railway Apprentice Form</a><a href="#">ONGC Apprentice</a><a href="#">IOCL Apprentice</a>
+<a class="more" href="#">Sab Dekho</a></div>
+
+<div class="box"><h2>Education - Board, College, University</h2>
+<a href="#">Class 10 Board Result</a><a href="#">Class 12 Board Result</a>
+<a href="#">ITI Admission Form</a><a href="#">Diploma Polytechnic Admission</a>
+<a href="#">JEE Main / IIT Form</a><a href="#">University Result Check</a>
+<a href="#">College Admission Form</a>
+<a class="more" href="#">Sab Dekho</a></div>
+
+<div class="box"><h2>Sarkari Yojana</h2>
+<a href="#">PM Kisan Status</a><a href="#">Scholarship Form</a><a href="#">Kendra Yojana List</a>
+<a class="more" href="#">Sab Dekho</a></div>
+
+<div class="box"><h2>Document Services</h2>
+<a href="#">Aadhaar Card Download</a><a href="#">PAN Card Apply</a>
+<a href="#">Driving Licence</a><a href="#">Voter ID</a>
+<a class="more" href="#">Sab Dekho</a></div>
+
+<div class="box"><h2>Free Study Material - 3D Notes PDF Download</h2>
+<a href="#">GK Notes Hindi PDF</a><a href="#">Science 3D Notes</a>
+<a href="#">Previous Year Paper</a><a href="#">Daily Current Affairs</a>
+<a class="more" href="#">Sab Dekho</a></div>
+
+<div class="box"><h2>Tools</h2>
+<a href="#">Age Calculator</a><a href="#">Percentage Calculator</a>
+<a href="#">Photo Resize</a><a href="#">Hindi Typing Test</a>
+<a class="more" href="#">Sab Dekho</a></div>
+
+<a class="wa" href="#">WhatsApp Par Join Karein</a>
+<div class="menu"><a href="#">Home</a><a href="#">Govt Jobs</a><a href="#">Result</a><a href="#">More</a></div>
+</body>
+</html>
